@@ -32,6 +32,7 @@ permissions:
 
 jobs:
   setup:
+    if: github.repository == 'huggingface/transformers'
     permissions: {}
     name: Setup
     runs-on: ubuntu-22.04
@@ -52,6 +53,7 @@ jobs:
           path: setup_values
 
   model-ci:
+    if: github.repository == 'huggingface/transformers'
     name: Model CI
     uses: huggingface/transformers-ci/.github/workflows/daily-ci_reusable.yml@main
     with:
@@ -65,6 +67,7 @@ jobs:
     secrets: inherit
 
   torch-pipeline:
+    if: github.repository == 'huggingface/transformers'
     name: Torch pipeline CI
     uses: huggingface/transformers-ci/.github/workflows/daily-ci_reusable.yml@main
     with:
@@ -77,6 +80,7 @@ jobs:
     secrets: inherit
 
   trainer-fsdp-ci:
+    if: github.repository == 'huggingface/transformers'
     name: Trainer/FSDP CI
     uses: huggingface/transformers-ci/.github/workflows/daily-ci_reusable.yml@main
     with:
@@ -90,6 +94,7 @@ jobs:
     secrets: inherit
 
   deepspeed-ci:
+    if: github.repository == 'huggingface/transformers'
     name: DeepSpeed CI
     uses: huggingface/transformers-ci/.github/workflows/daily-ci_reusable.yml@main
     with:
@@ -103,6 +108,7 @@ jobs:
     secrets: inherit
 
   quantization-ci:
+    if: github.repository == 'huggingface/transformers'
     name: Quantization CI
     uses: huggingface/transformers-ci/.github/workflows/daily-ci_reusable.yml@main
     with:
@@ -115,6 +121,7 @@ jobs:
     secrets: inherit
 
   kernels-ci:
+    if: github.repository == 'huggingface/transformers'
     name: Kernels CI
     uses: huggingface/transformers-ci/.github/workflows/daily-ci_reusable.yml@main
     with:
