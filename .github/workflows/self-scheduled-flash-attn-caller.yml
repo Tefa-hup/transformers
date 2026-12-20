@@ -32,6 +32,7 @@ permissions:
 
 jobs:
   setup:
+    if: github.repository == 'huggingface/transformers'
     permissions: {}
     name: Setup
     runs-on: ubuntu-22.04
@@ -53,6 +54,7 @@ jobs:
 
 
   model-ci:
+    if: github.repository == 'huggingface/transformers'
     name: Model CI
     uses: huggingface/transformers-ci/.github/workflows/daily-ci_reusable.yml@main
     with:
